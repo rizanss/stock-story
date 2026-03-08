@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #05080F;
+  --foreground: #E8EDF5;
+  --brand: #00BFFF;
+  --spike: #00E676;
+  --drop: #FF1744;
+}
+
+/* ── Base ── */
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ── Dot Grid Background ── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0, 191, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Scanline overlay ── */
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 191, 255, 0.015) 2px,
+    rgba(0, 191, 255, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Corner Bracket decoration ── */
+.corner-bracket {
+  position: relative;
+}
+.corner-bracket::before,
+.corner-bracket::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(0, 191, 255, 0.4);
+  border-style: solid;
+  pointer-events: none;
+}
+.corner-bracket::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.corner-bracket::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* ── Glow text utilities ── */
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(0, 191, 255, 0.8), 0 0 24px rgba(0, 191, 255, 0.4);
+}
+.text-glow-spike {
+  text-shadow: 0 0 10px rgba(0, 230, 118, 0.7), 0 0 20px rgba(0, 230, 118, 0.3);
+}
+.text-glow-drop {
+  text-shadow: 0 0 10px rgba(255, 23, 68, 0.7), 0 0 20px rgba(255, 23, 68, 0.3);
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #05080F;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 191, 255, 0.25);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 191, 255, 0.5);
+}
+
+/* ── Animations ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes flicker {
+  0% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  95% { opacity: 1; }
+  97% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+.animate-fade-up {
+  animation: fade-up 0.5s ease forwards;
+}
+.animate-flicker {
+  animation: flicker 8s ease-in-out infinite;
+}
+
+/* Staggered fade-up */
+.animate-fade-up-1 { animation: fade-up 0.5s ease 0.1s both; }
+.animate-fade-up-2 { animation: fade-up 0.5s ease 0.2s both; }
+.animate-fade-up-3 { animation: fade-up 0.5s ease 0.3s both; }
+.animate-fade-up-4 { animation: fade-up 0.5s ease 0.4s both; }
+.animate-fade-up-5 { animation: fade-up 0.5s ease 0.5s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
